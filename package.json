@@ -7,14 +7,24 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
+    "axios": "^1.13.2",
+    "buffer": "^6.0.3",
+    "framer-motion": "^12.23.24",
+    "node-polyfill-webpack-plugin": "^4.1.0",
+    "process": "^0.11.10",
+    "react": "^18.3.1",
+    "react-chat-widget": "^3.1.4",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.9.5",
     "react-scripts": "5.0.1",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build:app": "react-scripts build",
+    "build:bundle": "webpack --mode production",
+    "build": "npm run build:app && npm run build:bundle",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -35,5 +45,25 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "assert": "^2.1.0",
+    "autoprefixer": "^10.4.21",
+    "babel-loader": "^10.0.0",
+    "css-loader": "^7.1.2",
+    "file-loader": "^6.2.0",
+    "https-browserify": "^1.0.0",
+    "postcss": "^8.5.6",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
+    "style-loader": "^4.0.0",
+    "tailwindcss": "^3.4.14",
+    "terser-webpack-plugin": "^5.3.14",
+    "url": "^0.11.4",
+    "util": "^0.12.5",
+    "webpack-cli": "^6.0.1"
   }
 }

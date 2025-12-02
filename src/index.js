@@ -1,17 +1,41 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css"; // Ensure global styles are applied
+import { HashRouter, Router } from "react-router-dom"; // ⬅️ IMPORT HashRouter here
+import { ThemeContextProvider } from "./ThemeContextProvider";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+// Define the widget on the window object
+window.MyWidget = {
+  /**
+   * Initializes and mounts the React application into a specified container.
+   * @param {object} options - Configuration options, including targetId.
+   */
+  init: (options = {}) => {
+    // Use targetId from options or a default ID
+    const containerId = options.targetId || "my-widget-root";
+    let container = document.getElementById(containerId);
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+    // If container doesn't exist, create it and append to body
+    if (!container) {
+      container = document.createElement("div");
+      container.id = containerId;
+      document.body.appendChild(container);
+    }
+
+    // Initialize and render the App component
+    const root = ReactDOM.createRoot(container);
+    root.render(
+      <HashRouter>
+        {" "}
+        {/* ⬅️ Use HashRouter directly */}
+        <ThemeContextProvider>
+          <App {...options} />
+        </ThemeContextProvider>
+      </HashRouter>
+    );
+  },
+};
+
+// Auto-mount for immediate rendering on page load
+window.MyWidget.init();
